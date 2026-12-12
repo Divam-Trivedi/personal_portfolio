@@ -121,3 +121,16 @@ figure.fig{margin:18px 0}figure.fig img{width:100%;height:auto;display:block;bor
  main{padding:0 20px 20px}.hero{grid-template-columns:1fr}.cases,.docs,.contact .cols,.figs,.figs.three{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.row,dl.sk{grid-template-columns:1fr;gap:3px}.li{grid-template-columns:1fr}.li .m{text-align:left}.contact{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.case{transition:none}}
 @media print{body::before,body::after,.rail{display:none}.layout{display:block}}
+
+/* v2 */
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}.ic.ml{margin-left:8px;width:1em;height:1em;color:var(--mute)}
+.eyebrow{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brick);margin-bottom:12px}
+.cta a.iconbtn{display:inline-grid;place-items:center;width:40px;height:40px;padding:0}.cta a.iconbtn .ic{width:20px;height:20px;vertical-align:0}
+.row h3 .go{color:var(--brick);margin-left:6px;font-weight:400}
+.row h3 a.exl{display:inline-flex;margin-left:10px;color:var(--mute);vertical-align:-3px}.row h3 a.exl:hover{color:var(--brick)}
+.doc b{display:flex;gap:10px;align-items:center}
+.links a{display:inline-flex;gap:8px;align-items:center}
+.contact .soc{margin-top:14px;display:flex;gap:18px}.contact .soc a{display:inline-flex;gap:8px;align-items:center;text-decoration:none}.contact .soc a:hover{color:#fff;text-decoration:underline}
+.case.more{grid-column:1/-1}
+.cr-head a{display:inline-flex;gap:8px;align-items:center;text-decoration:none}.cr-head .igi{width:18px;height:18px}
+.lede{max-width:56ch}

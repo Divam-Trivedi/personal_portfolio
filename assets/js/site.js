@@ -20,6 +20,11 @@
       f.innerHTML=r.ok?'<p class="ok">Thank you, that was sent anonymously.</p>':'<p class="ok">Could not send. Please email me instead.</p>';
     }).catch(function(){b.disabled=false});
   });
+  // creative: new random order on every load
+  document.querySelectorAll('.masonry,.poems').forEach(function(c){
+    var k=[].slice.call(c.children);for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=k[i];k[i]=k[j];k[j]=t}
+    k.forEach(function(n){c.appendChild(n)});
+  });
   // creative tabs
   var tabs=document.querySelectorAll('.toggle button');
   tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.p).hidden=x!==t});history.replaceState(null,'','#'+t.dataset.p)})});

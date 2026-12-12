@@ -3,16 +3,18 @@
 
 SITE = dict(
     url="https://divamtrivedi.com", name="Divam Trivedi", role="Robotics Engineer",
-    location="Boston, MA", status="Open to relocation · Authorized to work in the US",
+    location="Boston, MA", status="Authorized to work in the US",
     email="divam.trivedi@gmail.com",
     github="https://github.com/Divam-Trivedi",
     linkedin="https://www.linkedin.com/in/divam-trivedi-62615516b/",
     instagram="https://instagram.com/pixelated_brains",
     formspree="https://formspree.io/f/mrbnywrd",
     ga="G-SSMPVZ1XWN",
-    summary=("M.S. in Robotics from WPI (3.90/4.00). I build full-stack ROS2 systems: multi-threaded C++ pipelines for "
-             "sensor fusion, 6-DoF pose estimation and visual SLAM on embedded hardware, plus manipulation planning, "
-             "control, and sim-to-real deployment."),
+    headline="I build robots that <em>perceive, decide and act</em>, then measure how well they do.",
+    summary=("I'm a robotics engineer with an M.S. from WPI. For my thesis I wrote the full software stack for a two-armed nursing robot "
+             "(perception, navigation and manipulation) and tested it over 200 pick-and-place trials. My work centres on perception and "
+             "state estimation, from visual-inertial odometry and stereo vision to imitation learning, and I'm most interested in robots "
+             "that can handle things they have never seen."),
     desc="Divam Trivedi, robotics engineer. Perception-driven autonomy, visual-inertial state estimation and full-stack ROS2 systems. M.S. Robotics, WPI.",
 )
 
@@ -48,8 +50,7 @@ EXPERIENCE = [
          pts=["Calibrated stereo pipeline with two hardware-triggered Basler ace2 cameras; <0.5 cm 3D position error at 10 Hz.",
               "Two-color ratio pyrometry calibration for 600–1100 °C objects from a single camera."]),
     dict(group="research", org="Indian Institute of Science (IISc)", role="Research Intern · AI & Robotics Lab",
-         when="Nov 2023 – Jun 2024", where="Bangalore, India",
-         link=("Internship report", "https://drive.google.com/file/d/1gv3Jq74dP7yHyACX2JX-Noy7Lm084s9o/view?usp=sharing"),
+         when="Nov 2023 – Jun 2024", where="Bangalore, India", page="sfm-reconstruction",
          pts=["Camera–LiDAR fusion and calibration on a Jetson Nano; autonomous 360° capture with LiDAR-visual SLAM relocalization at 10 Hz.",
               "Cut depth-fusion and reconstruction latency by 15%. This became my B.E. thesis."]),
     dict(group="research", org="DRDO (LRDE) · RV College of Engineering", role="Research Student · Irregular-Subarray Adaptive Beamforming",
@@ -71,7 +72,7 @@ SERVICE = [
     ("2022 – 2024", "Head of Machine Learning", "CIRQuIT, quantum computing research group, RVCE", "Leadership"),
     ("2022 – 2023", "President, Coding Club", "RV College of Engineering", "Leadership"),
     ("2023 – 2024", "Student Placement Coordinator, Batch of 2024", "RVCE. Liaison between students, companies and faculty; organized placement events", "Leadership"),
-    ("", "Member, Astra Robotics", "RV College of Engineering", "Team"),
+    ("2021 – 2023", "Member, Astra Robotics", "RV College of Engineering", "Team"),
 ]
 
 PUBS = ["K. A. Nethravathi, S. Vadada, D. Trivedi, A. P. Jayanthi. “Comparison of collision avoidance and path planning algorithms for unmanned surface vehicle.” <i>ICT for Sustainable Development</i>, Springer Nature, 2023, pp. 309–323."]
@@ -80,7 +81,7 @@ AWARDS = ["Dr. Glenn Yee Graduate Student Tuition Award, WPI Robotics Engineerin
           "Best Outstanding Extracurriculars Award, RV College of Engineering (2024)"]
 
 EDUCATION = [
-    ("2024 – 2026", "Worcester Polytechnic Institute", "M.S. Robotics · GPA 3.90 / 4.00. Robot Controls, Robot Dynamics, Computer Vision, ML for Robotics, HRI"),
+    ("2024 – 2026", "Worcester Polytechnic Institute", "M.S. Robotics · GPA 3.90 / 4.00. Coursework: Foundations of Robotics, Robot Controls, Robot Dynamics, Computer Vision, Machine Learning for Robotics, Human-Robot Interaction"),
     ("2020 – 2024", "RV College of Engineering", "B.Eng. Electronics &amp; Communication · GPA 8.90 / 10 (≈ 3.85 / 4.00 on the US scale)"),
 ]
 
@@ -96,6 +97,7 @@ SKILLS = {
 CASES = [
     ("nursing-robot", "Master's Thesis: Autonomy for a Bi-Manual Nursing Robot", "RTAB-Map navigation, hybrid 6-DoF pose estimation, MoveIt manipulation and a human-proximity safety stop.", "179/200 pick-and-place · 24/30 navigation", "2025–26", None),
     ("beamforming", "Irregular-Subarray Beamforming for DRDO", "Polyomino-tiled subarrays and an SMI beamformer built in VHDL on a Kintex-7 FPGA.", "−23 dB sidelobes · ≈40 dB nulls", "2022–24", "/assets/img/drdo/tiling-12cell.jpg"),
+    ("sfm-reconstruction", "SfM-Based 3D Reconstruction (B.E. Thesis)", "A mobile robot fuses camera and LiDAR, circles an object on its own and reconstructs it in 3D.", "~3 cm calibration at 3 m · −15% latency", "2023–24", None),
     ("firebrand-tracking", "Stereo Vision for 3D Firebrand Tracking", "Calibrated stereo triangulation plus two-color pyrometry for burning embers.", "<0.5 cm at 10 Hz", "2025–26", None),
     ("vio", "Visual-Inertial Odometry: Classical vs. Learned", "C++ MSCKF and a learned fusion model on a 10,000-frame Blender dataset.", "5.14 m ATE · 30 Hz", "2024–25", None),
     ("act-imitation", "Imitation Learning for Peg Insertion", "ACT on a UR10 in MuJoCo, plus DDPG and A3C from scratch.", "Coverage beats count", "2025", None),
@@ -157,6 +159,21 @@ PAGES["nursing-robot"] = dict(
                   ("todo", "Video or photo strip: pick-and-place, shelf organization, suction regulator")]),
      ("What it costs, honestly", [("ul", ["Every object needs a scanned mesh and a trained detector (about 25 minutes per new object).", "Every task needs a hand-written action script.", "Navigation was tested in one mapped room.", "Deformable objects such as the glove box break the rigid-object assumption.", "No nurse usability study yet."]),
                                   ("callout", "Removing the per-object and per-task setup is the problem I want to work on next: first-encounter pick-and-place with no mesh, and a planner that composes actions from the robot's primitives.")]),
+    ])
+
+PAGES["sfm-reconstruction"] = dict(
+    title="SfM-Based 3D Reconstruction Using Robotic Perception", sub="My B.E. thesis, done at IISc: a mobile robot that fuses camera and LiDAR, drives to an object, circles it and reconstructs it in 3D on its own.",
+    desc="B.E. thesis at IISc: camera-LiDAR fusion and LiDAR-visual SLAM on a mobile robot for autonomous 3D reconstruction.",
+    facts=[("When", "Nov 2023 – Jun 2024"), ("Where", "AI & Robotics Lab, IISc Bangalore"), ("Supervisor", "Prof. Suresh Sundaram"), ("B.E. guide", "Dr. Rajani Katiyar, RVCE"), ("Hardware", "FLIR camera, Velodyne VLP-32, BotSync Copernicus base, Jetson Nano")],
+    links=[("B.E. thesis (PDF)", "/docs/BE_Thesis.pdf"), ("IISc internship report", "https://drive.google.com/file/d/1gv3Jq74dP7yHyACX2JX-Noy7Lm084s9o/view?usp=sharing"), ("Research portfolio (PDF)", "/docs/Divam_Trivedi_Research_Portfolio.pdf")],
+    blocks=[
+     ("What the robot does", [("p", "The whole inspection runs without a person in the loop:"),
+                              ("ul", ["Navigate to a target object.", "Circle it for a full 360°, capturing 120 images.", "Relocalize with LiDAR-visual SLAM at 10 Hz.", "Reposition, then run dense 3D reconstruction."]),
+                              ("todo", "Photo: the robot with the fixture, and the scene it scanned")]),
+     ("Sensors and calibration", [("p", "I designed a custom fixture that mounts a FLIR monocular camera and a Velodyne VLP-32 LiDAR on a BotSync Copernicus base. Camera–LiDAR extrinsic calibration reached about 3 cm of alignment error at 3 m, and fusion runs at about 10 Hz on a Jetson Nano.")]),
+     ("Reconstruction", [("p", "A Structure-from-Motion pipeline (COLMAP) produces the sparse model, followed by a dense reconstruction. I optimized the multi-threaded depth-fusion and reconstruction modules, cutting processing latency by 15% and reaching near real-time throughput on the Jetson."),
+                         ("todo", "Figures: sparse reconstruction and dense reconstruction")]),
+     ("Why it matters to me", [("p", "This was my first perception work on a mobile robot. It set up the questions I kept returning to at WPI: calibration, sensor fusion, and running perception on embedded hardware.")]),
     ])
 
 PAGES["beamforming"] = dict(
