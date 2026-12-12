@@ -1,0 +1,194 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\hypersetup{colorlinks=true, urlcolor=blue, linkcolor=black}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titleformat{\section}
+  {\bfseries\fontsize{11}{12}\selectfont\scshape}
+  {}{0pt}{}[\titlerule]
+\setlist[itemize]{noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt, leftmargin=15pt}
+\pagenumbering{gobble}
+
+\begin{document}
+
+% ===== HEADER =====
+\begin{center}
+{\LARGE \textbf{Divam Trivedi}}\\[2pt]
+Boston, MA
+$\vert$
+\href{mailto:divam.trivedi@gmail.com}{divam.trivedi@gmail.com}
+$\vert$
+\href{https://divamtrivedi.com}{divamtrivedi.com}
+$\vert$
+\href{https://www.linkedin.com/in/divam-trivedi-62615516b/}{linkedin/divam-trivedi}
+$\vert$
++1 (774) 578-9396
+\end{center}
+
+\textit{Full-Stack Robotics Engineer
+$\vert$ Authorized to work in US
+$\vert$ Open to Relocation}
+
+% ===== PROFESSIONAL SUMMARY =====
+\section*{Professional Summary}
+Robotics engineer with an M.S. in Robotics from WPI (GPA: 3.90/4.00), specializing in perception-driven autonomy, visual--inertial state estimation, and full-stack ROS2 system development. Built multi-threaded C++ pipelines for real-time sensor fusion, 6-DoF pose estimation, and visual SLAM on embedded hardware (Jetson Nano, RealSense). Strong foundation in manipulation planning (MoveIt, Kinova Gen3), control theory (PD/LQR), and sim-to-real deployment. \\
+
+% ===== EDUCATION =====
+\section*{Education}
+\textbf{Master of Science in Robotics} \hfill Aug 2024 -- May 2026 \\
+Worcester Polytechnic Institute (WPI), Worcester, MA \hfill GPA: 3.90/4.00 \\
+Coursework: Computer Vision, Machine Learning for Robotics, Robot Dynamics, Robot Controls, HRI \\
+\textbf{B.Eng. in Electronics \& Communication Engineering} \hfill Nov 2020 -- Jul 2024 \\
+RV College of Engineering, Bangalore, India \hfill GPA: 8.90/10.0 \\
+
+% ===== TECHNICAL SKILLS =====
+\section*{Technical Skills}
+\textbf{Programming \& Systems:} C++17, Python, Bash, Git, Docker, Linux (Ubuntu), Multi-threaded systems, CI/CD \\
+\textbf{Robotics Middleware:} ROS2 (Humble/Noetic), rclcpp, TF2, MoveIt, URDF/Xacro, RViz, Gazebo, MuJoCo \\
+\textbf{Perception \& State Estimation:} Visual SLAM (RTAB-Map), VIO (MSCKF/EKF), 6-DoF Pose Estimation, Camera--LiDAR Fusion, Depth Fusion, Multi-View Geometry, Structure-from-Motion, Bundle Adjustment, Point Cloud Processing, OpenCV, Eigen \\
+\textbf{ML \& Vision:} PyTorch, TensorFlow, CNNs (ResNet/DenseNet), Transformers (ACT/ViT), YOLO, RAFT, OpenPose, Open3D, TensorRT (basic) \\
+\textbf{Control \& Dynamics:} PD/LQR Control, Trajectory Planning (LSPB, Polynomial), Forward/Inverse Kinematics, State Feedback Control \\
+\textbf{Hardware \& Embedded:} NVIDIA Jetson Nano, Intel RealSense D435, Fetch Freight 100, Kinova Gen3 (7-DoF), Velodyne VLP-32, Real-Time Inference Pipelines \\
+\textbf{Simulation \& Tools:} Gazebo, MuJoCo, Isaac Sim (basic), COLMAP, Blender, PyBullet, RViz \\
+\textbf{Data \& Cloud (fleet telemetry):} AWS (EC2, S3, Firehose, EventBridge), Snowflake, Serverless pipelines \\
+
+% ===== EXPERIENCE =====
+\section*{Experience}
+
+\textbf{Indian Institute of Science (IISc), Bangalore, India} \hfill
+\href{https://drive.google.com/file/d/1gv3Jq74dP7yHyACX2JX-Noy7Lm084s9o/view?usp=sharing}{PDF} \hfill Nov 2023 -- Jun 2024 \\
+\textit{Research Intern, Robotics \& Perception}
+\begin{itemize}
+\item Designed and integrated a custom sensor fixture mounting a FLIR monocular camera and Velodyne VLP-32 LiDAR on a Copernicus mobile base; implemented camera--LiDAR extrinsic calibration and fusion pipeline in ROS2 on NVIDIA Jetson Nano.
+\item Built a fully autonomous inspection pipeline where the robot navigated to a target, executed a 360° circumnavigation capturing 120 images, and relocalized via LiDAR-Visual SLAM at 10 Hz before repositioning for dense 3D reconstruction.
+\item Optimized multi-threaded depth-fusion and reconstruction modules, cutting processing latency by 15\% and hitting near real-time throughput on Jetson hardware. \\
+\end{itemize}
+
+\textbf{Nokia Corporation, Bangalore, India} \hfill Oct 2023 -- Feb 2024 \\
+\textit{Machine Learning Intern}
+\begin{itemize}
+\item Built real-time inference pipelines for a 5G/6G digital twin framework, improving anomaly detection and handover accuracy by $\sim$20\%.
+\item Deployed low-latency KPI monitoring dashboards with live model inference; validated outputs against ground-truth network logs under production data rates. \\
+\end{itemize}
+
+\textbf{Hewlett Packard Enterprise (HPE)} \href{https://github.com/Divam-Trivedi/Kubernetes-Threat-Identification-Framework.git}{GitHub} \hfill Feb 2023 -- Jun 2023 \\
+\textit{Software Engineering Intern (Project Lead)}
+\begin{itemize}
+\item Led a team of 5 interns through the software development lifecycle: requirements gathering, biweekly sprint planning, and code reviews, coordinating with an HPE mentor and tracking architectural decisions.
+\item Maintained Git-based versioning policy and deployment configuration management across 3 Kubernetes clusters, remediating 15+ runtime vulnerabilities through structured review.
+\item Automated runtime monitoring using Falco, Cilium, and Prometheus, reducing mean time to anomaly detection by 25\%; presented final outcomes to 50+ attendees including senior leadership. \\
+\end{itemize}
+
+% ===== PROJECTS =====
+\section*{Projects}
+
+\textbf{Master's Thesis: Full-Stack Autonomy for Bi-Manual Mobile Nursing Robot}
+\href{https://digital.wpi.edu/concern/etds/qf85ng84b}{PDF} \\
+\textit{Hardware: Fetch Freight 100, 2x Kinova Gen3 (7-DoF), 4x Intel RealSense D435} \hfill Jan 2025 -- May 2026
+\begin{itemize}
+\item Architected an end-to-end ROS2 C++ system with multi-threaded rclcpp nodes integrating visual SLAM, 6-DoF pose estimation, and MoveIt manipulation planning across a distributed ROS1--ROS2 bridge with custom TCP/UDP interface.
+\item Built a marker-less RGB-D pose estimation pipeline combining Detectron2 instance segmentation, FoundationPose ($<$0.5 cm position error, $<$5$^\circ$ rotation), and LazyPose (4 Hz), achieving 90\% pick-and-place success on household and medical objects.
+\item Deployed RTAB-Map visual SLAM for autonomous indoor navigation (80\% success rate) and a 10 Hz human proximity monitor that dynamically pauses arm motion when a person enters the workspace. \\
+\end{itemize}
+
+\textbf{Autonomous Driving Perception Dashboard} \href{https://youtu.be/0MoT-nZ4I08?si=lT8Ge4fb7zg6CwU_}{\textit{Link to Demo}} \hfill Jan 2025 -- May 2025
+\begin{itemize}
+    \item Built a 12 FPS C++/Python pipeline combining deep learning-based object detection (YOLO), optical flow estimation (RAFT), and multi-object tracking, achieving $\sim$90\% detection accuracy across tracked vehicles and pedestrians.
+    \item Leveraged RAFT-based optical flow to predict short-horizon vehicle trajectories, achieving $\sim$1 m average displacement error on KITTI and Waymo Open Dataset benchmark sequences.
+    \item Designed collision-risk detection logic with foundational awareness of functional safety (ISO 26262) and SOTIF (ISO 21448) principles for perception reliability. \\
+\end{itemize} 
+
+\textbf{3D Reconstruction \& Multi-View Geometry System} \hfill Sep 2024 - Dec 2024
+\begin{itemize}
+\item Built a Structure-from-Motion pipeline in C++ covering feature extraction, descriptor matching, and Gauss--Newton bundle adjustment; kept reprojection error below 5\% on standard benchmark scenes.
+\item Added NeRF-based view synthesis as a post-processing step, cutting total reconstruction time by 15\% by replacing dense MVS on low-overlap image regions. \\
+\end{itemize}
+
+\textbf{Visual-Inertial Odometry: Classical and Learned Sensor Fusion}
+\href{https://github.com/Divam-Trivedi/Deep_Undeep_VIO.git}{GitHub}
+\hfill Dec 2024 -- Jan 2025
+\begin{itemize}
+\item Implemented MSCKF-based classical VIO in C++ with analytic Jacobians for state linearization and covariance propagation, achieving 5.14 m RMSE ATE on the EuRoC MH\_01\_easy benchmark and 30 Hz runtime stability on laptop CPU (18\% faster than Python prototype).
+\item Synthesized 10,000+ frame vision+IMU dataset in Blender across six training and three held-out test trajectories; learned visual-inertial fusion reduced RMSE ATE by 31--34\% relative to a vision-only baseline (17.92 m to 12.17 m on the infinity trajectory).
+\item Benchmarked fusion against single-modality baselines and found an IMU-only model outperformed the fused model on every held-out trajectory (8.91 m vs. 12.17 m RMSE ATE), motivating principled, uncertainty-aware sensor fusion rather than naive multimodal concatenation. \\
+\end{itemize}
+
+\textbf{Physics-Informed Neural Network for Robot Push Dynamics} \hfill Feb 2025
+\begin{itemize}
+\item Implemented three push-dynamics models for a UR10 robot -- numerical physics integrator, MLP, and a hybrid PINN that feeds physics predictions as input features to the network -- and benchmarked all three on the same dataset.
+\item Hybrid PINN achieved the lowest MSE; physics residuals (torque, angular acceleration, sinusoidal velocity profile) gave the network a structured starting point that pure data-fitting could not match with the available training set size. \\
+\end{itemize}
+
+\textbf{Research Intern, Stereo Vision for 3D Firebrand Tracking} \hfill Worcester, MA, USA\\
+\textit{Fire Protection Engineering Department, WPI (Supervisor: Prof. James Urban)} \hfill Oct 2025 -- Apr 2026
+\begin{itemize}
+    \item Built a calibrated stereo pipeline (intrinsic/extrinsic calibration, background subtraction, contour-based detection) with two hardware-triggered Basler ace2 cameras to detect firebrands under varying lighting.
+    \item Estimated 3D velocity and acceleration of each firebrand from stereo correspondences using a physics-based kinematic model, with $<$0.5 cm 3D position error at 10 Hz against manually annotated ground truth.
+    \item Calibrated a Basler ace2 camera against a blackbody source (600--1100$^\circ$C) for two-color ratio pyrometry: acquired raw 12-bit sensor responses with the Pylon SDK, demosaiced without gamma or color correction, and fit a red-to-green ratio calibration curve mapping pixel ratio to temperature. 
+\end{itemize}
+
+\textbf{Control System for CrazyFlie 2.0 Quadrotor (Sim-to-Real)} \hfill Dec 2024 -- Feb 2025
+\begin{itemize}
+\item Designed cascaded PD and infinite-horizon LQR controllers for attitude and position control with polynomial trajectory generation; $<$3 mm tracking error in simulation, $<$7 mm RMSE on the physical vehicle.
+\item Closed the state feedback loop using onboard IMU and optical flow, enabling stable hover and figure-8 trajectory tracking without external motion capture. \\
+\end{itemize}
+
+\textbf{Reinforcement \& Imitation Learning for Robotic Manipulation} \hfill Feb 2025 -- May 2025
+\begin{itemize}
+\item Implemented DDPG and A3C from scratch in PyTorch to train UR10 pick-and-place policies in simulation, reaching $\sim$85\% success; used Action Chunking Transformers (ACT) on expert demonstrations to bootstrap a peg-in-hole policy that would have taken 3$\times$ longer with RL alone.
+\item Tuned reward shaping and observation representations iteratively, cutting policy variance in half across randomized initial object placements. \\
+\end{itemize}
+
+\textbf{Dynamic Control of OpenManipulator X} \hfill Oct 2024 -- Dec 2024
+\begin{itemize}
+\item Implemented LSPB trajectory planning and PD joint control for a 5-DoF manipulator in MATLAB; path tracking error stayed below 5\% across all tested joint configurations.
+\item Estimated joint torques from motor current feedback and compared against a rigid-body dynamics model; measured vs. estimated wrench values agreed within $\sim$5\%. \\
+\end{itemize}
+
+\textbf{Gesture-Controlled Robot for Accessibility}
+\href{https://github.com/Divam-Trivedi/Gestura.git}{GitHub}
+\hfill Sep 2024 -- Nov 2024
+\begin{itemize}
+\item Built a MediaPipe-based hand gesture classifier running at 30 Hz, mapping 10+ discrete gestures to ROS2 motion and gripper commands; hit 90\% recognition accuracy in a live user study and cut operator onboarding time by 40\%.
+\item Modeled and simulated a custom 4-wheeled mobile manipulator with a 2-DOF arm in Gazebo to validate command mappings before deploying on hardware. \\
+\end{itemize}
+
+\textbf{Gait Planning \& Control for a Quadruped Robot} \hfill Jun 2023 -- Oct 2023
+\begin{itemize}
+\item Implemented per-leg 3-DOF inverse kinematics solvers and an adaptive trot gait controller on Raspberry Pi, adjusting step phase and height in real-time based on foot-contact sensing.
+\item Improved terrain stability by $\sim$30\% over a fixed-gait baseline; robot recovered balance within 2 steps under lateral perturbations, with $<$5\% step positional error. \\
+\end{itemize}
+
+\textbf{Serverless Fleet Telemetry \& Failure Prediction Pipeline} \href{https://github.com/Divam-Trivedi/fleetpulse.git}{GitHub}  \hfill Aug 2026 -- Oct 2026
+\begin{itemize}
+\item Simulated a configurable fleet of 100+ robots via AWS EC2 streaming pose, heading, battery, and IMU data through AWS Firehose to S3, ingested into Snowflake dynamic tables; fully serverless and auto-scaling.
+\item Flagged at-risk robots via a trained failure-prediction model and rule-based checks (low battery, stale pose, low data rate) triggering a notification via AWS EventBridge to prioritize maintenance. \\
+\end{itemize}
+
+\textbf{AI Orchestrator: Multi-Provider LLM Platform} \href{https://divamtrivedi.com/Projects_html/project-ai-orchestrator.html}{Website} \hfill Jul 2026 - Sep 2026
+\begin{itemize}
+    \item Architected full-stack Python (FastAPI) + JavaScript platform enabling seamless switching between OpenAI, Anthropic, Gemini, DeepSeek, Ollama, and custom local models with persistent context management and multi-provider prompt caching.
+    \item Engineered production features: voice-to-text with model-based cleaning, document processing across 45+ formats (OCR, PDF parsing, image handling), and system prompt behavior injection enabling mid-chat model and provider switching.
+    \item Packaged desktop application (Tauri) for macOS and Windows with secure environment variable management; deployed to users with zero API key exposure or data leakage. \\
+\end{itemize}
+
+\textbf{Job Tracker: System 1 and System 2 Structured Inference} \href{https://github.com/Divam-Trivedi/job-tracker.git}{GitHub} \hfill Jul 2026 - Aug 2026
+\begin{itemize}
+    \item Built end-to-end job application tracker: Gmail API ingestion, regex-based PII redaction, multi-provider LLM classification (OpenAI, Anthropic, local), and automated categorization into applied\slash callback\slash rejected\slash pending\slash viewed states.
+    \item Integrated TypeSafe's JEV System 1 model for structured job classification, replacing text-based parsing with typed decision outputs and eliminating hallucination/parsing errors; deployed scheduled cron job automation with manual override.
+    \item Designed lightweight tech stack (Python backend, SQLite, HTML\slash CSS\slash JS frontend) prioritizing simplicity and maintainability over feature complexity. \\
+\end{itemize}
+
+\textbf{Brain-Computer Interface (BCI) Hackathon: Edge ML Classification} \textit{(3rd place)} \hfill Jan 2026
+\begin{itemize}
+    \item Implemented hybrid CNN-LSTM model in PyTorch for real-time brain signal classification (hungry vs. not hungry), achieving 85\% accuracy with sub-32ms latency and 140 KB model size on microcontroller hardware.
+    \item Applied PyTorch quantization and pruning to compress model; converted to ONNX for cross-platform deployment and benchmarked latency/accuracy/size trade-offs to meet 1 MB constraint while maintaining model performance.
+    \item Ranked 3rd in competitive hackathon evaluated on accuracy, inference speed, and edge deployment feasibility; demonstrated practical ML optimization for resource-constrained environments. \\
+\end{itemize}
+
+\end{document}
