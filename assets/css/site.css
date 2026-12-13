@@ -144,3 +144,5 @@ figure.fig{margin:18px 0}figure.fig img{width:100%;height:auto;display:block;bor
 .plate img.rend{aspect-ratio:4/5;object-fit:cover;object-position:50% 42%}.plate figcaption a{color:var(--brick)}
 
 .hero .cut{display:block}.hero .cut img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}@media(max-width:900px){.hero .cut img{max-width:220px}}
+
+.hero .cut img{max-width:340px}
