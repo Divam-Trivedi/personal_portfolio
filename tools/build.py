@@ -41,7 +41,7 @@ ARM = """<svg id="arm" viewBox="0 0 400 320" role="img" aria-label="A small mobi
 NAV = [("Overview", [("about", "About")]),
        ("Work", [("research", "Research"), ("industry", "Industry"), ("projects", "Projects")]),
        ("Background", [("service", "Teaching & leadership"), ("skills", "Skills"), ("education", "Education"), ("recognition", "Publications & awards")]),
-       ("Elsewhere", [("documents", "Documents"), ("/certifications/", "Certifications", "↗"), ("/creative/", "Creative: photos & poems", "↗"), ("contact", "Contact")])]
+       ("Elsewhere", [("documents", "Documents"), ("/iona/", "IONA in 3D", "↗"), ("/certifications/", "Certifications", "↗"), ("/creative/", "Creative: photos & poems", "↗"), ("contact", "Contact")])]
 
 def rail(current):
     out = f'<aside class="rail" aria-label="Site navigation"><a class="id" href="/">{S["name"]}<small>{S["role"]}</small></a>'
@@ -189,6 +189,25 @@ def creative():
             f'<section id="pixels" style="padding-top:20px"><div class="masonry">{ph}</div></section><section id="words" style="padding-top:20px" hidden><div class="poems">{pm}</div></section>')
     return page("/creative/", "Creative: photos & poems", "Photography and poems by Divam Trivedi.", body, "/creative/")
 
+def iona():
+    body = ('<div class="crumb"><a href="/">← Home</a></div><div class="page-title"><h1>IONA, in 3D</h1>'
+      '<p class="sub">The nursing robot from my thesis, rebuilt from its parts list. Drag the arms, lift the torso, turn the neck.</p></div>'
+      '<div class="iona"><div class="vp" id="vp"><div class="ld" id="ld">Loading model… 0%</div>'
+      '<div class="views" id="views"><button type="button" data-v="iso">3/4</button><button type="button" data-v="front">Front</button><button type="button" data-v="side">Side</button><button type="button" data-v="top">Top</button></div>'
+      '<div class="hud" id="ro"></div><div class="tip" id="tip" hidden></div></div>'
+      '<aside class="ctl"><div class="tabs" role="tablist"><button type="button" data-t="joints" aria-selected="true">Joints</button><button type="button" data-t="poses" aria-selected="false">Poses</button><button type="button" data-t="ik" aria-selected="false">Drag to reach</button><button type="button" data-t="urdf" aria-selected="false">URDF</button></div>'
+      '<div class="tp" id="tab-joints"></div><div class="tp" id="tab-poses" hidden></div>'
+      '<div class="tp" id="tab-ik" hidden><p>Drag the gizmo at a gripper and the 7-DoF arm solves inverse kinematics live (damped least squares, joint limits respected).</p>'
+      '<label>Arm <select id="arm-sel"><option value="left">Left</option><option value="right">Right</option></select></label> '
+      '<label>Gizmo <select id="mode-sel"><option value="translate">Move</option><option value="rotate">Rotate</option></select></label>'
+      '<label>Orientation weight <input id="ori-w" type="range" min="0" max="1" step="0.05" value="0.3"></label>'
+      '<label class="chk"><input type="checkbox" id="show-tf"> Show coordinate frames</label></div>'
+      '<div class="tp" id="tab-urdf" hidden><p>The model is a plain URDF. Edit it and press Apply to rebuild it live.</p><textarea id="urdf-src" spellcheck="false"></textarea>'
+      '<div class="ub"><button type="button" id="urdf-apply">Apply</button><button type="button" id="urdf-dl">Download .urdf</button><span id="urdf-msg"></span></div></div>'
+      '</aside></div>'
+      '<p class="credit">Freight100 base: Fetch Robotics <code>fetch_description</code> (CC BY-NC-SA 4.0). Kinova Gen3 arms and Robotiq 2F-85 gripper: Kinova <code>ros_kortex</code> (BSD). Torso, neck, mounts and cameras are simplified stand-ins built from my estimates of the real dimensions.</p>')
+    return page("/iona/", "IONA in 3D", "Interactive 3D model of IONA, the bimanual nursing robot: Freight100 base, lift torso, two Kinova Gen3 arms.", body, "/iona/", extra_head='<link rel="stylesheet" href="/assets/css/iona.css">') .replace('</body>', '<script src="/assets/js/iona.js" defer></script></body>')
+
 def notfound():
     body = f"""<div class="lost"><div class="sheet">{ARM.replace('id="arm"', 'id="arm"')}
 <div class="n">404</div><h1>Lost your way?</h1><p>That page doesn't exist, or it moved. The robot is looking too, but it's faster to head back.</p>
@@ -212,10 +231,10 @@ def redirect(to):
 # ---------------------------------------------------------------- run
 w("index.html", page("/", S["name"] + " · " + S["role"], S["desc"], home(), "/"))
 for slug, p in PAGES.items(): w(f"projects/{slug}/index.html", case(slug, p))
-w("certifications/index.html", certs()); w("creative/index.html", creative()); w("404.html", notfound())
+w("certifications/index.html", certs()); w("creative/index.html", creative()); w("iona/index.html", iona()); w("404.html", notfound())
 for old, to in OLD.items(): w(f"Projects_html/{old}.html", redirect(to))
 for old, to in {"certificates": "/certifications/", "creativity": "/creative/"}.items(): w(f"{old}.html", redirect(to))
-urls = ["/"] + [f"/projects/{s}/" for s in PAGES] + ["/certifications/", "/creative/"]
+urls = ["/"] + [f"/projects/{s}/" for s in PAGES] + ["/certifications/", "/creative/", "/iona/"]
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{S['url']}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {S['url']}/sitemap.xml\n")
 print("built", len(urls), "pages +", len(OLD) + 2, "redirects")
