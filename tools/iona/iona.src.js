@@ -373,6 +373,7 @@ vp.addEventListener('pointerleave', () => { setHover(null); tip.hidden = true; }
   const q = new URLSearchParams(location.search), c = (q.get('cam') || '').split(',').map(Number);
   if (c.length === 6 && c.every(Number.isFinite)) { camera.position.set(c[0], c[1], c[2]); orbit.target.set(c[3], c[4], c[5]); }
   window.__startPose = q.get('pose');
+  if (q.has('clean')) { window.__clean = true; const st = document.createElement('style'); st.textContent = '.hud,.views,.tip,.ld{display:none!important} html,body{background:none!important} body::before,body::after{display:none!important} body *{visibility:hidden} .vp,.vp *{visibility:visible} .vp{position:fixed!important;inset:0;z-index:99;background:none!important;border:0!important;box-shadow:none!important;height:100vh!important;width:100vw!important}'; grid.visible = false; floor.material.opacity = 0.0; document.head.appendChild(st); }
 })();
 // ---------- boot ----------
 fetch('/assets/iona/iona.urdf').then(r => r.text()).then(t => { ta.value = t; load(t); }).catch(() => { ld.textContent = 'Could not load the model.'; });
@@ -380,6 +381,7 @@ fetch('/assets/iona/iona.urdf').then(r => r.text()).then(t => { ta.value = t; lo
   requestAnimationFrame(loop);
   if (anim) anim(t);
   cablesIfMoved();
+  if (window.__clean) tc.getHelper().visible = false;
   orbit.update(); renderer.render(scene, camera);
 })(0);
 window.__iona = { get robot() { return robot; }, camera, orbit };

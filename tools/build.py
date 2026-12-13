@@ -41,7 +41,7 @@ ARM = """<svg id="arm" viewBox="0 0 400 320" role="img" aria-label="A small mobi
 NAV = [("Overview", [("about", "About")]),
        ("Work", [("research", "Research"), ("industry", "Industry"), ("projects", "Projects")]),
        ("Background", [("service", "Teaching & leadership"), ("skills", "Skills"), ("education", "Education"), ("recognition", "Publications & awards")]),
-       ("Elsewhere", [("documents", "Documents"), ("/iona/", "IONA in 3D", "↗"), ("/certifications/", "Certifications", "↗"), ("/creative/", "Creative: photos & poems", "↗"), ("contact", "Contact")])]
+       ("Elsewhere", [("documents", "Documents"), ("/certifications/", "Certifications", "↗"), ("/creative/", "Creative: photos & poems", "↗"), ("contact", "Contact")])]
 
 def rail(current):
     out = f'<aside class="rail" aria-label="Site navigation"><a class="id" href="/">{S["name"]}<small>{S["role"]}</small></a>'
@@ -116,7 +116,7 @@ def home():
 <p class="eyebrow">{S['name']} · {S['role']}</p><h1>{S['headline']}</h1>
 <p class="lede">{S['summary']}</p><p class="meta">{S['location']} · {S['status']}</p>
 <div class="cta"><a class="p" href="/docs/Divam_Trivedi_Research_Portfolio.pdf">Research portfolio (PDF)</a><a href="/docs/Divam_Trivedi_Resume.pdf">Résumé</a><a class="iconbtn" href="{S['github']}" aria-label="GitHub" title="GitHub">{ic("github")}</a><a class="iconbtn" href="{S['linkedin']}" aria-label="LinkedIn" title="LinkedIn">{ic("linkedin")}</a></div></div>
-<figure class="plate">{ARM}<figcaption>Fig. 1 · Move your cursor over the page.</figcaption></figure></div>
+<a class="cut" href="/iona/" aria-label="Explore IONA in 3D" title="Explore IONA in 3D"><img src="/assets/img/iona-cutout.png" alt="Render of IONA, the bimanual nursing robot" width="683" height="1194"></a></div>
 <div class="next"><b>Research direction</b><h3>{NEXT['title']}</h3><p>{NEXT['body']}</p></div>
 <div class="stats">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in STATS)}</div>
 <section id="research"><h2>Research</h2>{exp_rows('research')}</section>
@@ -145,6 +145,11 @@ def block(b):
     if k == "p": return f"<p>{b[1]}</p>"
     if k == "ul": return "<ul>" + "".join(f"<li>{i}</li>" for i in b[1]) + "</ul>"
     if k == "callout": return f'<p class="callout">{b[1]}</p>'
+    if k == "iona3d":
+        return ('<a class="m3d" href="/iona/"><img src="/assets/img/iona-render.jpg" alt="Render of the IONA robot model" loading="lazy" width="371" height="520">'
+                '<div><b>IONA in 3D</b><p>An interactive model of the robot: lift the torso, turn the neck, pose both arms and drag the grippers with live inverse kinematics.</p>'
+                '<p class="note">This is a render built from the parts list and my own measurements. It is not the real CAD, and the torso, neck and mounting dimensions are approximate.</p>'
+                '<span class="go">Open the model →</span></div></a>')
     if k == "todo": return f'<div class="todo">{b[1]}</div>'
     if k == "fig": return f'<figure class="fig"><img src="{b[1]}" alt="{esc(b[2])}" loading="lazy"><figcaption>{b[2]}</figcaption></figure>'
     if k == "figs":
@@ -190,8 +195,9 @@ def creative():
     return page("/creative/", "Creative: photos & poems", "Photography and poems by Divam Trivedi.", body, "/creative/")
 
 def iona():
-    body = ('<div class="crumb"><a href="/">← Home</a></div><div class="page-title"><h1>IONA, in 3D</h1>'
-      '<p class="sub">The nursing robot from my thesis, rebuilt from its parts list. Drag the arms, lift the torso, turn the neck.</p></div>'
+    body = ('<div class="crumb"><a href="/projects/nursing-robot/">← Master&#8217;s thesis</a></div><div class="page-title"><h1>IONA, in 3D</h1>'
+      '<p class="sub">The nursing robot from my thesis, rebuilt from its parts list. Drag the arms, lift the torso, turn the neck.</p>'
+      '<p class="disc"><b>A render, not the CAD.</b> This model is assembled from the official Fetch and Kinova models plus my own estimates for the torso, neck and mounts. It does not reflect the actual CAD of the robot.</p></div>'
       '<div class="iona"><div class="vp" id="vp"><div class="ld" id="ld">Loading model… 0%</div>'
       '<div class="views" id="views"><button type="button" data-v="iso">3/4</button><button type="button" data-v="front">Front</button><button type="button" data-v="side">Side</button><button type="button" data-v="top">Top</button></div>'
       '<div class="hud" id="ro"></div><div class="tip" id="tip" hidden></div></div>'

@@ -134,3 +134,13 @@ figure.fig{margin:18px 0}figure.fig img{width:100%;height:auto;display:block;bor
 .case.more{grid-column:1/-1}
 .cr-head a{display:inline-flex;gap:8px;align-items:center;text-decoration:none}.cr-head .igi{width:18px;height:18px}
 .lede{max-width:56ch}
+
+.m3d{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.45);border-radius:3px;padding:14px;margin:22px 0;text-decoration:none;color:inherit}
+.m3d img{width:150px;height:200px;object-fit:cover;object-position:50% 38%;border-radius:2px;display:block}
+.m3d b{font:600 17px var(--serif)}.m3d p{margin:6px 0;font-size:15px}.m3d .note{font:13px/1.45 var(--sans);color:var(--mute)}
+.m3d .go{font:600 14px var(--sans);color:var(--brick)}.m3d:hover{border-color:var(--brick)}
+@media(max-width:560px){.m3d{grid-template-columns:1fr}.m3d img{width:100%;height:220px}}
+
+.plate img.rend{aspect-ratio:4/5;object-fit:cover;object-position:50% 42%}.plate figcaption a{color:var(--brick)}
+
+.hero .cut{display:block}.hero .cut img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}@media(max-width:900px){.hero .cut img{max-width:220px}}

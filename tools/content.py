@@ -137,6 +137,7 @@ PAGES["nursing-robot"] = dict(
                                "<b>Navigation:</b> RTAB-Map visual SLAM with <code>move_base</code>, maps built once by teleoperation.",
                                "<b>Manipulation:</b> MoveIt and OMPL, with ArUco markers for tables and shelves.",
                                "<b>Safety:</b> MMPose tracks people at about 15 Hz; the arms pause and retract when a person moves quickly nearby."]),
+                       ("iona3d",),
                        ("todo", "Diagram: system architecture (perception, planning, control, hardware)")]),
      ("Two pose estimators, one precise and one fast", [
         ("table", ["", "PoseMate", "LazyPose"], [

@@ -21,3 +21,5 @@
 @media(max-width:1100px){.iona{grid-template-columns:minmax(0,1fr)}.iona .ctl{max-height:none}}
 .iona .tip{position:absolute;pointer-events:none;z-index:5;max-width:260px;font:12px/1.4 var(--sans);background:var(--navy);color:var(--paper);padding:7px 10px;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .iona .tip b{display:block;font-weight:600}.iona .tip span{display:block;opacity:.8;margin-top:2px}
+
+.disc{font:14px/1.5 var(--sans);color:var(--mute);border-left:3px solid var(--brick);padding:2px 0 2px 12px;margin:14px 0 0;max-width:62ch}.disc b{color:var(--ink)}
