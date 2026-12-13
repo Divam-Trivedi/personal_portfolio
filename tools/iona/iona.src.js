@@ -223,6 +223,8 @@ const POSES = {
     ...arm('left', [0, 55, 180, 280, 0, 35, 90]), ...arm('right', [0, 15, 180, 245, 0, 40, 90]), left_finger_joint: 0.0, right_finger_joint: 0.1 } },
   high:  { label: 'Torso up', v: { torso_lift_joint: 0.72, neck_pan_joint: 0, neck_tilt_joint: 0.2,
     ...arm('left', [0, 20, 180, 245, 0, 40, 90]), ...arm('right', [0, 20, 180, 245, 0, 40, 90]) } },
+  present: { label: 'Presenting', v: { torso_lift_joint: 0.576, neck_pan_joint: 0, neck_tilt_joint: 0,
+    ...arm('left', [0,100,180,300,0,30,90]), ...arm('right', [0,100,180,300,0,30,90]), left_finger_joint: 0.1, right_finger_joint: 0.1 } },
   look:  { label: 'Look around', v: { torso_lift_joint: 0.5, neck_pan_joint: -0.9, neck_tilt_joint: 0.2 } },
   open:  { label: 'Grippers open', v: { left_finger_joint: 0, right_finger_joint: 0 } },
   close: { label: 'Grippers closed', v: { left_finger_joint: 0.8, right_finger_joint: 0.8 } },

@@ -116,7 +116,7 @@ def home():
 <p class="eyebrow">{S['name']} · {S['role']}</p><h1>{S['headline']}</h1>
 <p class="lede">{S['summary']}</p><p class="meta">{S['location']} · {S['status']}</p>
 <div class="cta"><a class="p" href="/docs/Divam_Trivedi_Research_Portfolio.pdf">Research portfolio (PDF)</a><a href="/docs/Divam_Trivedi_Resume.pdf">Résumé</a><a class="iconbtn" href="{S['github']}" aria-label="GitHub" title="GitHub">{ic("github")}</a><a class="iconbtn" href="{S['linkedin']}" aria-label="LinkedIn" title="LinkedIn">{ic("linkedin")}</a></div></div>
-<a class="cut" href="/iona/" aria-label="Explore IONA in 3D" title="Explore IONA in 3D"><img src="/assets/img/iona-cutout.png" alt="Render of IONA, the bimanual nursing robot" width="683" height="1194"></a></div>
+<a class="cut" href="/iona/" aria-label="Explore IONA in 3D" title="Explore IONA in 3D"><img src="/assets/img/iona-cutout.png" alt="Render of IONA, the bimanual nursing robot" width="513" height="968"></a></div>
 <div class="next"><b>Research direction</b><h3>{NEXT['title']}</h3><p>{NEXT['body']}</p></div>
 <div class="stats">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in STATS)}</div>
 <section id="research"><h2>Research</h2>{exp_rows('research')}</section>
