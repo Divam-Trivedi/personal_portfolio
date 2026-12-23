@@ -71,8 +71,8 @@ def page(path_url, title, desc, body, current, og_img="/Images/Divam_Trivedi_Por
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/Images/logo_dt.svg">
 <link rel="stylesheet" href="/assets/css/site.css">{extra_head}
-<script async src="https://www.googletagmanager.com/gtag/js?id={S['ga']}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{S['ga']}');</script>
+<script>if(/(^|\\.)divamtrivedi\\.com$/.test(location.hostname)){{window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{S['ga']}');
+var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id={S['ga']}';document.head.appendChild(g)}}</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="layout">{rail(current)}
@@ -141,11 +141,11 @@ def home():
 <div class="contact" id="contact"><h2>Contact</h2><div class="cols">
 <div><p>Open to robotics roles and collaborations. A plain email is the fastest way to reach me.</p><a class="big" href="mailto:{S['email']}">{S['email']}</a>
 <p class="soc"><a href="{S['linkedin']}">{ic("linkedin")}LinkedIn</a><a href="{S['github']}">{ic("github")}GitHub</a></p></div>
-<form id="fb" action="{S['formspree']}" method="POST"><p><b style="color:#fff">Feedback</b><br>About this site or my work.</p>
-<fieldset class="who"><legend class="hp">How to send it</legend><label><input type="radio" name="_subject" value="Anonymous site feedback" checked>Anonymous</label><label><input type="radio" id="fbn" name="_subject" value="Site feedback (not anonymous)">With my details</label></fieldset>
+<form id="fb" action="{S['formspree']}" method="POST"><p><b style="color:#fff">Feedback or contact</b><br>Feedback, a project, a collaboration, or just a chat.</p>
+<fieldset class="who"><legend class="hp">How to send it</legend><label><input type="radio" name="_subject" value="Anonymous message from the site" checked>Anonymous</label><label><input type="radio" id="fbn" name="_subject" value="Message from the site (not anonymous)">With my details</label></fieldset>
 <fieldset id="fbw" hidden disabled><label>Name<input type="text" name="name" autocomplete="name" required pattern=".*\\S.*" title="Please enter your name"></label><label>Email (optional)<input type="email" name="email" autocomplete="email"></label></fieldset>
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="hp" for="fbm">Feedback</label><textarea id="fbm" name="message" placeholder="Your feedback…" required></textarea><button type="submit">Send anonymously</button><p class="ok" role="status"></p></form></div></div>
+<label class="hp" for="fbm">Message</label><textarea id="fbm" name="message" placeholder="Your message…" required></textarea><button type="submit">Send anonymously</button><p class="ok" role="status"></p></form></div></div>
 """
 
 # ---------------------------------------------------------------- case studies
