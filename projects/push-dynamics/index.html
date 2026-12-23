@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Kinematics and Push Dynamics · Divam Trivedi</title>
+<meta name="description" content="Learned forward kinematics for a UR10 and a hybrid physics-informed network for push dynamics.">
+<link rel="canonical" href="https://divamtrivedi.com/projects/push-dynamics/">
+<meta property="og:type" content="website"><meta property="og:title" content="Learning Kinematics and Push Dynamics · Divam Trivedi"><meta property="og:description" content="Learned forward kinematics for a UR10 and a hybrid physics-informed network for push dynamics."><meta property="og:url" content="https://divamtrivedi.com/projects/push-dynamics/"><meta property="og:image" content="https://divamtrivedi.com/Images/Divam_Trivedi_Portrait.jpg">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="icon" href="/Images/logo_dt.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SSMPVZ1XWN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SSMPVZ1XWN');</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout"><aside class="rail" aria-label="Site navigation"><a class="id" href="/">Divam Trivedi<small>Robotics Engineer</small></a><div class="grp"><h6>Overview</h6><a class="l" href="/#about" data-sec="about">About</a></div><div class="grp"><h6>Work</h6><a class="l" href="/#research" data-sec="research">Research</a><a class="l" href="/#industry" data-sec="industry">Industry</a><a class="l" href="/#projects" data-sec="projects">Projects</a></div><div class="grp"><h6>Background</h6><a class="l" href="/#service" data-sec="service">Teaching & leadership</a><a class="l" href="/#skills" data-sec="skills">Skills</a><a class="l" href="/#education" data-sec="education">Education</a><a class="l" href="/#recognition" data-sec="recognition">Publications & awards</a></div><div class="grp"><h6>Elsewhere</h6><a class="l" href="/#documents" data-sec="documents">Documents</a><a class="l" href="/certifications/">Certifications<span class="x">↗</span></a><a class="l" href="/creative/">Creative: photos & poems<span class="x">↗</span></a><a class="l" href="/#contact" data-sec="contact">Contact</a></div><a class="mail" href="mailto:divam.trivedi@gmail.com">Email me</a></aside>
+<main id="main">
+<div class="crumb"><a href="/#projects">← All projects</a></div><div class="page-title"><h1>Learning Kinematics and Push Dynamics</h1><p class="sub">When is it better to learn a model, write down the physics, or do both?</p></div><div class="facts"><div><b>When</b>Feb – Jun 2025</div><div><b>Tools</b>Python, PyTorch</div></div><div class="prose"><section><h2>Forward kinematics</h2><p>I learned the UR10&#8217;s forward kinematics from 100,000 joint-pose samples, comparing closed-form and SGD linear regression written from scratch with an MLP on engineered features.</p></section><section><h2>Push dynamics</h2><p>Three models predict how an object moves when it is pushed:</p><div class="tablewrap"><table><thead><tr><th>Model</th><th>What it uses</th></tr></thead><tbody><tr><td>Physics</td><td>A numerical integrator, no learning</td></tr><tr><td>MLP</td><td>Data only</td></tr><tr><td>Hybrid</td><td>A network that takes the physics prediction as an input</td></tr></tbody></table></div><p class="callout">The hybrid had the lowest error. The physics gives it a good first guess, and the network only has to learn what the physics misses.</p></section></div>
+<footer class="foot">© 2026 Divam Trivedi · Boston, MA</footer>
+</main></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>
