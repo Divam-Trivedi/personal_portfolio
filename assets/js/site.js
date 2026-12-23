@@ -21,7 +21,7 @@
     var mode=function(){who.hidden=who.disabled=!named.checked;b.textContent=named.checked?'Send':'Send anonymously'};
     f.querySelector('.who').addEventListener('change',mode);mode();
     f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;msg.textContent='';
-      var d=new FormData(f);if(!d.get('email'))d.delete('email');
+      var d=new FormData(f);
       fetch(f.action,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(function(r){
         if(!r.ok)throw 0;
         f.innerHTML='<p class="ok" role="status">Thank you, that was sent'+(named.checked?'':' anonymously')+'.</p>';

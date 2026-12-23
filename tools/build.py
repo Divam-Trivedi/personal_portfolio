@@ -143,7 +143,7 @@ def home():
 <p class="soc"><a href="{S['linkedin']}">{ic("linkedin")}LinkedIn</a><a href="{S['github']}">{ic("github")}GitHub</a></p></div>
 <form id="fb" action="{S['formspree']}" method="POST"><p><b style="color:#fff">Feedback or contact</b><br>Feedback, a project, a collaboration, or just a chat.</p>
 <fieldset class="who"><legend class="hp">How to send it</legend><label><input type="radio" name="_subject" value="Anonymous message from the site" checked>Anonymous</label><label><input type="radio" id="fbn" name="_subject" value="Message from the site (not anonymous)">With my details</label></fieldset>
-<fieldset id="fbw" hidden disabled><label>Name<input type="text" name="name" autocomplete="name" required pattern=".*\\S.*" title="Please enter your name"></label><label>Email (optional)<input type="email" name="email" autocomplete="email"></label></fieldset>
+<fieldset id="fbw" hidden disabled><label>Name<input type="text" name="name" autocomplete="name" required pattern=".*\\S.*" title="Please enter your name"></label><label>Email<input type="email" name="email" autocomplete="email" required></label></fieldset>
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="hp" for="fbm">Message</label><textarea id="fbm" name="message" placeholder="Your message…" required></textarea><button type="submit">Send anonymously</button><p class="ok" role="status"></p></form></div></div>
 """
